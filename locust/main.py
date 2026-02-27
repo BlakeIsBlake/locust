@@ -619,10 +619,13 @@ See https://github.com/locustio/locust/wiki/Installation#increasing-maximum-numb
 
         # determine the process exit code
         if environment.process_exit_code is not None:
+            logger.info("xxx filling in process exit code")
             code = environment.process_exit_code
         elif len(runner.errors) or len(runner.exceptions):
+            logger.info("xxx had runner errors/exceptions")
             code = options.exit_code_on_error
         elif log.unhandled_greenlet_exception:
+            logger.info("xxx unhandled greenlet exception")
             code = 2
         else:
             code = 0
