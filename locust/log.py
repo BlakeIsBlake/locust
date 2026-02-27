@@ -97,9 +97,9 @@ def greenlet_exception_logger(logger, level=logging.CRITICAL):
                 min(logging.INFO, level),  # dont use higher than INFO for this, because it sounds way to urgent
                 "sys.exit(%s) called (use log level DEBUG for callstack)" % greenlet.exc_info[1],
             )
-            logger.log(logging.DEBUG, "Unhandled exception in greenlet: %s", greenlet, exc_info=greenlet.exc_info)
+            logger.log(logging.CRITICAL, "Unhandled exception in greenlet: %s", greenlet, exc_info=greenlet.exc_info)
         else:
-            logger.log(level, "Unhandled exception in greenlet: %s", greenlet, exc_info=greenlet.exc_info)
+            logger.log(logging.CRITICAL, "Unhandled exception in greenlet: %s", greenlet, exc_info=greenlet.exc_info)
         global unhandled_greenlet_exception
         unhandled_greenlet_exception = True
 
